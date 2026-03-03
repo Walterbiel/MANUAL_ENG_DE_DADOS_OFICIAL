@@ -1,0 +1,82 @@
+[
+  {
+    "id_venda": 1001,
+    "data": "2026-02-10",
+    "cliente": {
+      "id_cliente": 501,
+      "nome": "Ana Souza",
+      "email": "ana@email.com",
+      "telefone": "11999990000",
+      "endereco": {
+        "cidade": "São Paulo",
+        "estado": "SP"
+      }
+    },
+    "itens": [
+      {"produto": "Notebook", "categoria": "Eletrônicos", "preco": 4500, "quantidade": 1},
+      {"produto": "Mouse", "categoria": "Acessórios", "preco": 120, "quantidade": 2}
+    ],
+    "pagamento": {
+      "metodo": "cartao_credito",
+      "parcelas": 10,
+      "bandeira": "Visa"
+    },
+    "canal_venda": "site"
+  },
+  {
+    "id_venda": 1002,
+    "data": "2026-02-11",
+    "cliente": {
+      "id_cliente": 502,
+      "nome": "Carlos Lima"
+    },
+    "itens": [
+      {"produto": "Cadeira Gamer", "categoria": "Móveis", "preco": 1500, "quantidade": 1}
+    ],
+    "pagamento": {
+      "metodo": "pix"
+    },
+    "cupom": "DESCONTO10"
+  },
+  {
+    "id_venda": 1003,
+    "data": "2026-02-12",
+    "cliente": {
+      "id_cliente": 503,
+      "nome": "Fernanda Rocha",
+      "email": "fernanda@email.com",
+      "endereco": {
+        "cidade": "Curitiba"
+      }
+    },
+    "itens": [
+      {"produto": "Smartphone", "preco": 3200, "quantidade": 1}
+    ],
+    "pagamento": {
+      "metodo": "boleto"
+    },
+    "entrega": {
+      "tipo": "expressa",
+      "previsao_dias": 2
+    }
+  },
+  {
+    "id_venda": 1004,
+    "data": "2026-02-13",
+    "cliente": {
+      "id_cliente": 504,
+      "nome": "Lucas Mendes",
+      "telefone": "21988887777"
+    },
+    "itens": [
+      {"produto": "Monitor", "categoria": "Eletrônicos", "preco": 1800, "quantidade": 2}
+    ],
+    "pagamento": {
+      "metodo": "cartao_debito"
+    },
+    "vendedor": {
+      "id_vendedor": 9001,
+      "nome": "Equipe Loja RJ"
+    }
+  }
+]
