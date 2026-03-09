@@ -1,57 +1,65 @@
-
-# README — Catálogo de Dados com Python
+# README --- Catálogo de Dados com Python
 
 ## Objetivo
 
-Demonstrar como construir um pequeno catálogo de dados utilizando Python, documentando a estrutura dos dados e aplicando regras de qualidade automaticamente.
+Demonstrar como construir um pequeno **catálogo de dados utilizando
+Python**, documentando a estrutura dos dados e aplicando **regras de
+qualidade automaticamente**.
 
-Este exemplo mostra como combinar:
+Este exemplo combina três ferramentas:
 
-- **Pydantic** para definir estrutura e contrato de dados
-- **Great Expectations** para aplicar regras de qualidade
-- **Pandas** para manipulação de dados
+-   **Pydantic** para definição de estrutura e contrato de dados
+-   **Great Expectations** para validação e regras de qualidade
+-   **Pandas** para manipulação e simulação de datasets
 
-O resultado é um mini catálogo orientado por código que descreve os dados e valida sua consistência.
+O resultado é um **mini catálogo orientado por código**, capaz de:
 
----
+-   documentar datasets
+-   definir contratos de dados
+-   validar consistência de informações
 
-# Instalação das dependências
+------------------------------------------------------------------------
 
-```bash
+## Instalação das dependências
+
+``` bash
 pip install pydantic great_expectations pandas
 ```
 
----
+------------------------------------------------------------------------
 
-# Visão geral da solução
+## Visão geral da solução
 
-O catálogo é dividido em duas partes principais:
+O catálogo é dividido em duas camadas principais.
 
-## 1. Catálogo estrutural
+### 1. Catálogo estrutural
 
-Define:
+Define a **estrutura dos dados**:
 
-- colunas da tabela
-- tipos de dados
-- significado dos campos
+-   colunas
+-   tipos
+-   significado dos campos
 
-Isso funciona como um **contrato de dados**.
+Isso funciona como um **contrato de dados (Data Contract)**.
 
-## 2. Catálogo de qualidade
+### 2. Catálogo de qualidade
 
-Define regras como:
+Define **expectativas de qualidade**, como:
 
-- valores obrigatórios
-- unicidade de identificadores
-- consistência dos dados
+-   campos obrigatórios
+-   unicidade de identificadores
+-   consistência de valores
 
----
+Essas regras permitem validar automaticamente datasets antes de
+utilizá-los em pipelines ou análises.
 
-# PARTE 1 — Catálogo estrutural com Pydantic
+------------------------------------------------------------------------
 
-## Criar modelo de dados
+## PARTE 1 --- Catálogo estrutural com Pydantic
 
-```python
+### Criando o modelo de dados
+
+``` python
 from pydantic import BaseModel, Field, EmailStr
 
 class Cliente(BaseModel):
@@ -60,19 +68,22 @@ class Cliente(BaseModel):
     email: EmailStr = Field(description="E-mail do cliente")
 ```
 
-## Explicação
+### Explicação
 
-- **BaseModel** define um modelo estruturado de dados.
-- **cliente_id: int** define que o campo deve ser inteiro.
-- **nome: str** define que o campo deve ser texto.
-- **email: EmailStr** valida automaticamente se o valor parece um e-mail.
-- **Field(description=...)** adiciona documentação ao campo.
+-   **BaseModel** define um modelo estruturado de dados
+-   **cliente_id: int** define que o campo deve ser inteiro
+-   **nome: str** define que o campo deve ser texto
+-   **email: EmailStr** valida automaticamente se o valor possui formato
+    de e-mail
+-   **Field(description=...)** adiciona documentação ao campo
 
----
+Esse modelo passa a funcionar como um **contrato estrutural de dados**.
 
-## Teste de criação de registro
+------------------------------------------------------------------------
 
-```python
+### Teste de criação de registro
+
+``` python
 cliente = Cliente(
     cliente_id=1,
     nome="Ana Souza",
@@ -82,15 +93,16 @@ cliente = Cliente(
 print(cliente)
 ```
 
-Se os tipos estiverem incorretos ou o e-mail inválido, o Pydantic gera erro de validação.
+Se os tipos estiverem incorretos ou o e-mail inválido, o Pydantic gera
+um erro de validação.
 
----
+------------------------------------------------------------------------
 
-# PARTE 2 — Catálogo de qualidade com Great Expectations
+## PARTE 2 --- Catálogo de qualidade com Great Expectations
 
-## Criar dataset de exemplo
+### Criar dataset de exemplo
 
-```python
+``` python
 import pandas as pd
 
 df = pd.DataFrame({
@@ -102,33 +114,55 @@ df = pd.DataFrame({
 print(df)
 ```
 
----
+------------------------------------------------------------------------
 
-## Criar contexto do Great Expectations
+### Criar contexto do Great Expectations
 
-```python
+``` python
 import great_expectations as gx
 
 context = gx.get_context()
 ```
 
-O contexto gerencia regras, validações e resultados.
+O **contexto** gerencia:
 
----
+-   regras de qualidade
+-   validações
+-   resultados das verificações
 
-## Criar validator para o DataFrame
+------------------------------------------------------------------------
 
-```python
-validator = context.sources.pandas_default.read_dataframe(df)
+### Criar validator para o DataFrame
+
+Na versão atual do Great Expectations, é necessário criar um
+**Datasource** e um **Batch** antes da validação.
+
+``` python
+datasource = context.data_sources.add_pandas("pandas_source")
+
+data_asset = datasource.add_dataframe_asset(
+    name="clientes_asset"
+)
+
+batch_definition = data_asset.add_batch_definition_whole_dataframe(
+    "clientes_batch"
+)
+
+batch = batch_definition.get_batch(
+    batch_parameters={"dataframe": df}
+)
+
+validator = context.get_validator(batch=batch)
 ```
 
-O validator é o objeto responsável por aplicar as regras de qualidade.
+O **validator** é o objeto responsável por aplicar as regras de
+qualidade.
 
----
+------------------------------------------------------------------------
 
-## Criar regras de qualidade
+### Criar regras de qualidade
 
-```python
+``` python
 validator.expect_column_values_to_not_be_null("email")
 validator.expect_column_values_to_not_be_null("nome")
 validator.expect_column_values_to_be_unique("cliente_id")
@@ -136,165 +170,53 @@ validator.expect_column_values_to_be_unique("cliente_id")
 
 Regras aplicadas:
 
-- e-mail não pode ser nulo
-- nome não pode ser nulo
-- cliente_id deve ser único
+-   **email** não pode ser nulo
+-   **nome** não pode ser nulo
+-   **cliente_id** deve ser único
 
----
+------------------------------------------------------------------------
 
-## Executar validação
+### Executar validação
 
-```python
+``` python
 resultado = validator.validate()
 
 print(resultado)
 ```
 
-O retorno indica:
+O retorno inclui:
 
-- se a validação foi bem-sucedida
-- quantas regras passaram ou falharam
-- detalhes das verificações realizadas
+-   status geral da validação
+-   resultado individual de cada regra
+-   métricas de qualidade
 
----
+------------------------------------------------------------------------
 
-# PARTE 3 — Demonstração completa
-
-## Script completo
-
-```python
-from pydantic import BaseModel, Field, EmailStr, ValidationError
-import pandas as pd
-import great_expectations as gx
-
-# =========================
-# CONTRATO ESTRUTURAL
-# =========================
-
-class Cliente(BaseModel):
-    cliente_id: int = Field(description="Identificador único do cliente")
-    nome: str = Field(description="Nome completo do cliente")
-    email: EmailStr = Field(description="E-mail do cliente")
-
-
-print("TESTE Pydantic - registro válido")
-
-try:
-    cliente_valido = Cliente(
-        cliente_id=1,
-        nome="Ana Souza",
-        email="ana@email.com"
-    )
-    print(cliente_valido)
-
-except ValidationError as e:
-    print(e)
-
-
-print("TESTE Pydantic - registro inválido")
-
-try:
-    cliente_invalido = Cliente(
-        cliente_id="abc",
-        nome="Bruno Lima",
-        email="email_errado"
-    )
-    print(cliente_invalido)
-
-except ValidationError as e:
-    print(e)
-
-
-# =========================
-# DATASETS
-# =========================
-
-df_valido = pd.DataFrame({
-    "cliente_id": [1, 2, 3],
-    "nome": ["Ana Souza", "Bruno Lima", "Carla Dias"],
-    "email": ["ana@email.com", "bruno@email.com", "carla@email.com"]
-})
-
-df_invalido = pd.DataFrame({
-    "cliente_id": [1, 2, 2],
-    "nome": ["Ana Souza", None, "Carla Dias"],
-    "email": ["ana@email.com", None, "carla@email.com"]
-})
-
-
-# =========================
-# FUNÇÃO DE VALIDAÇÃO
-# =========================
-
-def validar_dataframe(df, nome_tabela):
-
-    print(f"VALIDANDO: {nome_tabela}")
-    print(df)
-
-    context = gx.get_context()
-    validator = context.sources.pandas_default.read_dataframe(df)
-
-    validator.expect_column_values_to_not_be_null("email")
-    validator.expect_column_values_to_not_be_null("nome")
-    validator.expect_column_values_to_be_unique("cliente_id")
-
-    resultado = validator.validate()
-
-    print("Resultado geral:", resultado["success"])
-
-    for regra in resultado["results"]:
-
-        tipo_regra = regra["expectation_config"]["expectation_type"]
-        sucesso = regra["success"]
-
-        print(tipo_regra, "->", sucesso)
-
-
-# =========================
-# EXECUÇÃO
-# =========================
-
-validar_dataframe(df_valido, "Tabela válida")
-validar_dataframe(df_invalido, "Tabela inválida")
-```
-
----
-
-# Resultado
+## Resultado
 
 Esse catálogo simples permite:
 
-- documentar a estrutura dos dados
-- validar tipos de informação
-- aplicar regras de qualidade
-- detectar inconsistências automaticamente
+-   documentar a estrutura dos dados
+-   validar tipos de informação
+-   aplicar regras de qualidade
+-   detectar inconsistências automaticamente
 
----
+------------------------------------------------------------------------
 
-# Equivalente em ferramentas corporativas
+## Conclusão
 
-Soluções empresariais que implementam conceitos semelhantes incluem:
+Um catálogo de dados não precisa necessariamente começar com uma
+plataforma complexa.
 
-- DataHub
-- OpenMetadata
-- Collibra
+É possível iniciar utilizando **código para estruturar e validar
+dados**, criando:
 
-Essas plataformas ampliam o conceito adicionando:
+-   contratos de dados
+-   regras de qualidade
+-   documentação automatizada
 
-- lineage de dados
-- owners de datasets
-- classificação de dados
-- governança centralizada
+Esse tipo de abordagem é especialmente útil para:
 
----
-
-# Conclusão
-
-Um catálogo de dados não precisa necessariamente começar com uma plataforma complexa.
-
-É possível iniciar utilizando código para:
-
-- documentar datasets
-- definir contratos de dados
-- aplicar regras automáticas de qualidade
-- validar pipelines de dados
+-   pipelines de dados
+-   engenharia de dados
+-   validação de datasets antes de ingestão ou análise
