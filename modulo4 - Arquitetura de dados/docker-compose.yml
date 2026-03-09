@@ -1,0 +1,40 @@
+services:
+  postgres_primary:
+    image: bitnami/postgresql:latest
+    container_name: postgres_primary
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRESQL_POSTGRES_PASSWORD=postgres
+      - POSTGRESQL_USERNAME=walter
+      - POSTGRESQL_PASSWORD=walter123
+      - POSTGRESQL_DATABASE=aula_replica
+      - POSTGRESQL_REPLICATION_MODE=master
+      - POSTGRESQL_REPLICATION_USER=repl_user
+      - POSTGRESQL_REPLICATION_PASSWORD=repl123
+    volumes:
+      - pg_primary_data:/bitnami/postgresql
+
+  postgres_replica:
+    image: bitnami/postgresql:latest
+    container_name: postgres_replica
+    ports:
+      - "5434:5432"
+    depends_on:
+      - postgres_primary
+    environment:
+      - POSTGRESQL_POSTGRES_PASSWORD=postgres
+      - POSTGRESQL_USERNAME=walter
+      - POSTGRESQL_PASSWORD=walter123
+      - POSTGRESQL_DATABASE=aula_replica
+      - POSTGRESQL_REPLICATION_MODE=slave
+      - POSTGRESQL_REPLICATION_USER=repl_user
+      - POSTGRESQL_REPLICATION_PASSWORD=repl123
+      - POSTGRESQL_MASTER_HOST=postgres_primary
+      - POSTGRESQL_MASTER_PORT_NUMBER=5432
+    volumes:
+      - pg_replica_data:/bitnami/postgresql
+
+volumes:
+  pg_primary_data:
+  pg_replica_data:
