@@ -1,0 +1,45 @@
+2026-03-09 21:42:44,062 - INFO - Pipeline iniciado
+2026-03-09 21:42:45,062 - INFO - Extração concluída
+2026-03-09 21:42:46,063 - INFO - Transformação concluída
+2026-03-09 21:42:47,064 - INFO - Carga concluída
+2026-03-09 21:42:47,064 - INFO - Pipeline finalizado em 3.00 segundos
+2026-03-09 21:44:26,147 | INFO | ====================================================================================================
+2026-03-09 21:44:26,147 - INFO - ====================================================================================================
+2026-03-09 21:44:26,148 | INFO | pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | evento=INICIO_PIPELINE | data_execucao=2026-03-09 21:44:26
+2026-03-09 21:44:26,148 - INFO - pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | evento=INICIO_PIPELINE | data_execucao=2026-03-09 21:44:26
+2026-03-09 21:44:26,149 | INFO | pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | etapa=EXTRACAO | evento=INICIO
+2026-03-09 21:44:26,149 - INFO - pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | etapa=EXTRACAO | evento=INICIO
+2026-03-09 21:44:27,150 | INFO | etapa=EXTRACAO | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:44:27,150 - INFO - etapa=EXTRACAO | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:44:27,151 | INFO | pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | etapa=TRANSFORMACAO | evento=INICIO
+2026-03-09 21:44:27,151 - INFO - pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | etapa=TRANSFORMACAO | evento=INICIO
+2026-03-09 21:44:28,153 | INFO | etapa=TRANSFORMACAO | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:44:28,153 - INFO - etapa=TRANSFORMACAO | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:44:28,154 | INFO | pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | etapa=CARGA | evento=INICIO
+2026-03-09 21:44:28,154 - INFO - pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | etapa=CARGA | evento=INICIO
+2026-03-09 21:44:29,155 | INFO | etapa=CARGA | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:44:29,155 - INFO - etapa=CARGA | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:44:29,156 | INFO | pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | evento=FIM_PIPELINE | status=SUCESSO | duracao_total_segundos=3.01
+2026-03-09 21:44:29,156 - INFO - pipeline_id=a7960fec-762e-4afd-af12-fd87cd225ce6 | evento=FIM_PIPELINE | status=SUCESSO | duracao_total_segundos=3.01
+2026-03-09 21:44:29,156 | INFO | ====================================================================================================
+2026-03-09 21:44:29,156 - INFO - ====================================================================================================
+2026-03-09 21:45:04,470 | INFO | ====================================================================================================
+2026-03-09 21:45:04,470 - INFO - ====================================================================================================
+2026-03-09 21:45:04,471 | INFO | pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | evento=INICIO_PIPELINE | data_execucao=2026-03-09 21:45:04
+2026-03-09 21:45:04,471 - INFO - pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | evento=INICIO_PIPELINE | data_execucao=2026-03-09 21:45:04
+2026-03-09 21:45:04,472 | INFO | pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | etapa=EXTRACAO | evento=INICIO
+2026-03-09 21:45:04,472 - INFO - pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | etapa=EXTRACAO | evento=INICIO
+2026-03-09 21:45:05,472 | INFO | etapa=EXTRACAO | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:45:05,472 - INFO - etapa=EXTRACAO | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:45:05,473 | INFO | pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | etapa=TRANSFORMACAO | evento=INICIO
+2026-03-09 21:45:05,473 - INFO - pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | etapa=TRANSFORMACAO | evento=INICIO
+2026-03-09 21:45:06,474 | INFO | etapa=TRANSFORMACAO | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:45:06,474 - INFO - etapa=TRANSFORMACAO | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:45:06,475 | INFO | pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | etapa=CARGA | evento=INICIO
+2026-03-09 21:45:06,475 - INFO - pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | etapa=CARGA | evento=INICIO
+2026-03-09 21:45:07,476 | INFO | etapa=CARGA | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:45:07,476 - INFO - etapa=CARGA | status=SUCESSO | duracao_segundos=1.00 | quantidade_registros=3
+2026-03-09 21:45:07,477 | INFO | pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | evento=FIM_PIPELINE | status=SUCESSO | duracao_total_segundos=3.01
+2026-03-09 21:45:07,477 - INFO - pipeline_id=feeafa5c-108c-4e34-884a-e2eb5bfeb379 | evento=FIM_PIPELINE | status=SUCESSO | duracao_total_segundos=3.01
+2026-03-09 21:45:07,477 | INFO | ====================================================================================================
+2026-03-09 21:45:07,477 - INFO - ====================================================================================================
