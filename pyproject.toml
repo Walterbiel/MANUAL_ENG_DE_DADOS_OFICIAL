@@ -15,4 +15,7 @@ dependencies = [
     "delta-spark>=4.1.0",
     "pydantic[email]>=2.12.5",
     "great-expectations>=1.14.0",
+    "openlineage-python>=1.44.1",
+    "networkx>=3.6.1",
+    "matplotlib>=3.10.8",
 ]
