@@ -1,8 +1,8 @@
-# 📘 Manual da Engenharia de Dados — Formação Essencial (até 5h)
+# 📘 Manual da Engenharia de Dados — Formação Essencial ()
 
 ---
 
-## 🧠 MÓDULO 1 — O Mundo Real da Engenharia de Dados (1h)
+## 🧠 MÓDULO 1 — O Mundo Real da Engenharia de Dados 
 
 • Como empresas realmente usam dados para operar e decidir  
 • Onde engenharia de dados entra na cadeia de valor  
@@ -22,7 +22,7 @@ Simular uma empresa de e-commerce:
 
 ---
 
-## 🗄️ MÓDULO 2 — Armazenamento e Comportamento dos Dados (50 min)
+## 🗄️ MÓDULO 2 — Armazenamento e Comportamento dos Dados 
 
 • Bancos relacionais e operações CRUD  
 • ACID aplicado no mundo real  
@@ -49,7 +49,7 @@ Simular uma empresa de e-commerce:
 
 ---
 
-## 🚰 MÓDULO 3 — Ingestão, Pipelines e Orquestração (50 min)
+## 🚰 MÓDULO 3 — Ingestão, Pipelines e Orquestração 
 
 • ETL vs ELT  
 • Batch vs Streaming  
@@ -75,7 +75,7 @@ Simular uma empresa de e-commerce:
 
 ---
 
-## 🏗️ MÓDULO 4 — Arquitetura de Dados Moderna (1h10)
+## 🏗️ MÓDULO 4 — Arquitetura de Dados Moderna 
 
 • Data Warehouse, Data Lake e Lakehouse  
 • Modelagem dimensional  
@@ -95,7 +95,7 @@ Simular uma empresa de e-commerce:
 
 ---
 
-## 📊 MÓDULO 5 — Qualidade, Governança e Observabilidade (50 min)
+## 📊 MÓDULO 5 — Qualidade, Governança e Observabilidade 
 
 • Validação de dados  
 • Duplicidades e controle de schema  
@@ -120,7 +120,7 @@ Simular uma empresa de e-commerce:
 
 ---
 
-## ⚙️ MÓDULO 6 — Performance, Custo e Trade-offs (40 min)
+## ⚙️ MÓDULO 6 — Performance, Custo e Trade-offs 
 
 • Particionamento  
 • Índices  
@@ -138,7 +138,7 @@ Simular uma empresa de e-commerce:
 
 ---
 
-## 🔌 MÓDULO 7 — APIs e Integração entre Sistemas (30 min)
+## 🔌 MÓDULO 7 — APIs e Integração entre Sistemas
 
 • APIs como ponte entre sistemas  
 • Estrutura JSON  
@@ -155,8 +155,7 @@ Simular uma empresa de e-commerce:
 
 ---
 
-## 🚀 MÓDULO 8 — CI/CD e Ambientes (30 min)
-
+## 🚀 MÓDULO 8 — CI/CD e Ambientes 
 O que separa projeto de estudo de **engenharia de verdade**.
 
 • Ambientes: dev, homolog e produção  
